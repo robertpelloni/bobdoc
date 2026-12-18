@@ -41,3 +41,25 @@ family, under the same pattern as blib and btk.
 6. **Stabilization gate.** Combining work in this repo follows the gate
    Robert set Dec 18: library/tooling (btk/blib) and language (blang)
    stabilize first.
+
+---
+
+## Build instructions — added Dec 18, 2026 (documentation only; no build run)
+## Toolchain
+CMake for cmark, libxml2, and poppler; ICU builds with its configure/CMake flows; MuPDF is a plain Makefile (needs the X11/font dev packages for its full build); pandoc is Haskell — Cabal or Stack with a provisioned GHC, and is the long pole.
+
+## Build order (against the pinned references)
+1. `libs/cmark` (CMake). 2. `libs/libxml2`. 3. `libs/icu` (ICU4C). 4. `libs/mupdf` (`make build=release`). 5. `libs/poppler` (CMake, against system FreeType/fontconfig — rendering engines live in bobgfx). 6. `libs/pandoc` last (Cabal: `cabal build`; it consumes cmark-class parsing behaviour for comparison).
+
+## Entry points
+Per library in-tree defaults as above; pandoc via Cabal/Stack only — never a hand-rolled GHC invocation.
+
+## Verification a builder runs first
+1. Pin audit against .gitmodules and registry §8. 2. Each library's own tests green (cmark's spec suite, libxml2's suite, ICU's intltest, poppler's render tests). 3. Golden documents: a fixed Markdown + XML + PDF corpus rendered/parsed by every applicable tool, outputs diffed against stored goldens.
+
+**Standing constraints on any future build:** the pinned references are
+read-only inputs — never edit inside a submodule; all combined code lands in
+this repo's own tree. Licences are load-bearing: record provenance per
+component before absorbing anything. Any failure stops and is reported;
+nothing is claimed built on the strength of a command merely having run —
+verification output is the evidence.
