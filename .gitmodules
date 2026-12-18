@@ -1,0 +1,18 @@
+[submodule "libs/pandoc"]
+	path = libs/pandoc
+	url = https://github.com/jgm/pandoc.git
+[submodule "libs/cmark"]
+	path = libs/cmark
+	url = https://github.com/github/cmark.git
+[submodule "libs/mupdf"]
+	path = libs/mupdf
+	url = https://github.com/ArtifexSoftware/mupdf.git
+[submodule "libs/poppler"]
+	path = libs/poppler
+	url = https://gitlab.freedesktop.org/poppler/poppler.git
+[submodule "libs/icu"]
+	path = libs/icu
+	url = https://github.com/unicode-org/icu.git
+[submodule "libs/libxml2"]
+	path = libs/libxml2
+	url = https://github.com/GNOME/libxml2.git
